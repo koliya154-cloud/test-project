@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Платформа тестов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <span class="logo">
+                <h1>T</h1>
+            </span>
+            <span class="text">
+                <h2>Платформа тестов</h2>
+            </span>
+        </div>
+
+        <div class="test active">
+            <h1>📝 Управление тестами</h1>
+        </div>
+
+        <div class="pass">
+            <h1>🎯 Пройти тест</h1>
+        </div>
+
+        <h5 class="version">Тесты.</h5>
+    </header>
+
+    <main class="main">
+
+        <section id="page-manage">
+            <span class="heading">
+                <h1>Управление тестами</h1>
+                <p>Предметы и вопросы к ним</p>
+            </span>
+
+            <div class="row">
+                <div class="border">
+                    <span class="subject">
+                        <h1>Предметы</h1>
+                    </span>
+
+                    <div id="subject-list">
+                        <div class="not-subject">Нет предметов</div>
+                    </div>
+
+                    <input class="search" placeholder="Новый предмет" type="text">
+                    <button class="btn">+</button>
+                    <p class="error"></p>
+                </div>
+
+                <div class="border-2">
+                    <span class="create-subject">
+                        <h1>Создайте предмет слева</h1>
+                    </span>
+
+                    <div id="panel" class="hidden">
+                        <div class="panel-head">
+                            <h2 id="panel-title"></h2>
+                            <button id="add-question-btn" class="btn-primary">+ Вопрос</button>
+                        </div>
+                        <div class="pills">
+                            <span class="pill" id="pill-shuffle"></span>
+                            <span class="pill" id="pill-count"></span>
+                            <span class="pill" id="pill-time"></span>
+                        </div>
+                        <div id="questions-empty" class="not-subject">Вопросов пока нет</div>
+                        <div id="questions-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="page-pass" class="hidden">
+            <span class="heading">
+                <h1>Пройти тест</h1>
+                <p>Выберите предмет и ответьте на вопросы</p>
+            </span>
+        </section>
+
+
+        <section id="inputForRegister" class="hidden">
+            <div class="variant">
+                <form>
+                    <label>Ваше имя</label>
+                    <input placeholder="Например, Арман" class="nikname" type="text" id="nickname">
+                </form>
+
+
+                <label for="test-subject">Предмет</label>
+                <select class="select-test" id="test-subject"></select>
+                <p id="test-info"></p>
+                <button class="btn-test" id="start-test-btn">Начать тест</button>
+            </div>
+        </section>
+
+        <section id="hidden-start-test" class="hidden">
+
+            <div class="quiz-header">
+                <span id="quiz-header-info"></span>
+                <div class="quiz-status">
+                    <span id="quiz-timer">00:00</span>
+                    <span id="quiz-progress-text">1 / 1</span>
+                </div>
+            </div>
+
+            <div class="class-start">
+                <h3 id="quiz-question-text"></h3>
+                <div id="quiz-options"></div>
+                <div class="quiz-nav">
+                    <button id="prev-btn">← Назад</button>
+                    <button id="next-btn">Завершить</button>
+                </div>
+                <div id="quiz-pagination"></div>
+            </div>
+
+
+            <div class="quiz-footer">
+                <button id="abort-btn">Прервать тест</button>
+            </div>
+        </section>
+
+
+
+        <section id="result-screen" class="hidden">
+            <div class="result-card">
+                <p id="res-header" class="res-header"></p>
+                <div id="res-percent" class="res-percent">0%</div>
+                <p id="res-summary" class="res-summary"></p>
+                <p id="res-time" class="res-time"></p>
+                <button id="res-back-btn" type="button">К списку тестов</button>
+            </div>
+
+            <h3 class="review-title">Разбор</h3>
+            <div id="res-review-list" class="review-list"></div>
+        </section>
+
+        <dialog id="abort-dialog">
+            <h3>Прервать тест?</h3>
+            <p>Результат не сохранится.</p>
+            <div class="modal-actions">
+                <button id="abort-cancel" type="button">Отмена</button>
+                <button id="abort-confirm" type="button" class="danger">Прервать</button>
+            </div>
+        </dialog>
+
+
+        <dialog id="settings-dialog">
+            <h3>Настройки предмета</h3>
+
+            <label for="settings-name">Название</label>
+            <input id="settings-name" type="text">
+
+            <label class="checkbox-row">
+                <input id="settings-shuffle" type="checkbox">
+                Перемешивать вопросы и варианты
+            </label>
+
+            <div class="dialog-actions">
+                <button id="settings-cancel">Отмена</button>
+                <button id="settings-save">Сохранить</button>
+            </div>
+        </dialog>
+
+        <dialog id="delete-dialog">
+            <h3>Удалить предмет?</h3>
+            <p id="delete-text"></p>
+            <div class="dialog-actions">
+                <button id="delete-cancel">Отмена</button>
+                <button id="delete-confirm">Удалить</button>
+            </div>
+        </dialog>
+
+        <dialog id="question-dialog">
+            <h3>Новый вопрос</h3>
+
+            <label for="q-text">Текст вопроса</label>
+            <textarea id="q-text"></textarea>
+            <div class="char-count"><span id="q-count">0</span> символов</div>
+
+            <label>Варианты ответа (отметьте правильный)</label>
+            <div id="q-options"></div>
+            <button id="q-add-option" class="small-btn" type="button">+ вариант</button>
+            <div id="q-max-hint" class="hint hidden">Максимум 4 варианта</div>
+
+            <p id="q-error" class="error"></p>
+
+            <div class="dialog-actions">
+                <button id="q-cancel" type="button">Отмена</button>
+                <button id="q-save" type="button">Сохранить</button>
+            </div>
+        </dialog>
+    </main>
+    <script src="dist/app.js"></script>
+    <script src="dist/logic.js"></script>
+</body>
+
+</html>
